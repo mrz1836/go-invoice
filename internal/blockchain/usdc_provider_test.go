@@ -190,7 +190,7 @@ func TestEtherscanProvider_GetBalance(t *testing.T) {
 
 				w.WriteHeader(tt.statusCode)
 				if tt.statusCode == http.StatusOK {
-					_ = json.NewEncoder(w).Encode(tt.apiResponse)
+					assert.NoError(t, json.NewEncoder(w).Encode(tt.apiResponse))
 				}
 			}))
 			defer server.Close()
@@ -228,11 +228,11 @@ func TestEtherscanProvider_GetBalance_ContextCancellation(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		time.Sleep(100 * time.Millisecond)
 		w.WriteHeader(http.StatusOK)
-		_ = json.NewEncoder(w).Encode(EtherscanResponse{
+		assert.NoError(t, json.NewEncoder(w).Encode(EtherscanResponse{
 			Status:  "1",
 			Message: "OK",
 			Result:  "100000000",
-		})
+		}))
 	}))
 	defer server.Close()
 
@@ -444,7 +444,7 @@ func TestEtherscanProvider_GetTransactions(t *testing.T) {
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				w.WriteHeader(tt.statusCode)
 				if tt.statusCode == http.StatusOK {
-					_ = json.NewEncoder(w).Encode(tt.apiResponse)
+					assert.NoError(t, json.NewEncoder(w).Encode(tt.apiResponse))
 				}
 			}))
 			defer server.Close()
@@ -526,11 +526,11 @@ func TestEtherscanProvider_APIKeyHandling(t *testing.T) {
 				}
 
 				w.WriteHeader(http.StatusOK)
-				_ = json.NewEncoder(w).Encode(EtherscanResponse{
+				assert.NoError(t, json.NewEncoder(w).Encode(EtherscanResponse{
 					Status:  "1",
 					Message: "OK",
 					Result:  "0",
-				})
+				}))
 			}))
 			defer server.Close()
 
@@ -546,11 +546,11 @@ func TestEtherscanProvider_APIKeyHandling(t *testing.T) {
 func TestEtherscanProvider_NoAPIKeyErrorMessage(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
-		_ = json.NewEncoder(w).Encode(EtherscanResponse{
+		assert.NoError(t, json.NewEncoder(w).Encode(EtherscanResponse{
 			Status:  "0",
 			Message: "",
 			Result:  "",
-		})
+		}))
 	}))
 	defer server.Close()
 

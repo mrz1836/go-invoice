@@ -194,8 +194,11 @@ func (p *Prompter) PromptSelect(ctx context.Context, prompt string, options []st
 		}
 
 		index, err := strconv.Atoi(input)
-		if err == nil && index > 0 && index <= len(options) {
-			return index - 1, options[index-1], nil
+		if err == nil && index > 0 {
+			index--
+			if index < len(options) {
+				return index, options[index], nil
+			}
 		}
 
 		p.logger.Printf("❌ Please select a valid option (1-%d).\n", len(options))
