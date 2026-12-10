@@ -402,11 +402,11 @@ func (suite *PrompterTestSuite) TestPromptSelect() {
 		},
 		{
 			name:         "InvalidThenValid",
-			input:        "0\n5\n2\n",
+			input:        "-1\n0\n4\n3\n",
 			options:      []string{"A", "B", "C"},
 			defaultIndex: 0,
-			expectedIdx:  1,
-			expectedVal:  "B",
+			expectedIdx:  2,
+			expectedVal:  "C",
 			wantErr:      false,
 		},
 		{
