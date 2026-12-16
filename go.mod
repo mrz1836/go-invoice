@@ -5,10 +5,10 @@ go 1.26.0
 require (
 	github.com/joho/godotenv v1.6.0-pre.4
 	github.com/magefile/mage v1.17.2
-	github.com/mrz1836/go-selfupdate v0.1.7
+	github.com/mrz1836/go-selfupdate v0.1.8
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.12.1
-	golang.org/x/text v0.44.0
+	golang.org/x/text v0.45.0
 )
 
 require (
